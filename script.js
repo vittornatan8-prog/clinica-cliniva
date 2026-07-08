@@ -198,11 +198,13 @@ document.addEventListener('DOMContentLoaded', () => {
     sidebar.classList.add('open');
     overlay.classList.add('show');
     hamburger.setAttribute('aria-expanded','true');
+    document.body.classList.add('no-scroll');
   }
   function closeDrawer(){
     sidebar.classList.remove('open');
     overlay.classList.remove('show');
     hamburger.setAttribute('aria-expanded','false');
+    document.body.classList.remove('no-scroll');
   }
   hamburger.addEventListener('click', () => sidebar.classList.contains('open') ? closeDrawer() : openDrawer());
   overlay.addEventListener('click', closeDrawer);

@@ -138,7 +138,7 @@ section{position:relative;}
   display:flex;
   flex-direction:column;
   padding:32px 20px;
-  z-index:200;
+  z-index:260;
   transition:transform .4s var(--ease);
 }
 .sidebar-logo{
@@ -209,7 +209,7 @@ section{position:relative;}
   font-family:var(--font-display);
   font-weight:700;
 }
-.topbar-actions{display:flex;align-items:center;gap:12px;margin-left:auto;}
+.topbar-actions{display:flex;align-items:center;gap:12px;margin-left:auto;flex-shrink:0;}
 .icon-btn{
   width:44px;height:44px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;
@@ -608,9 +608,10 @@ section{position:relative;}
    ========================================================================== */
 .drawer-overlay{
   position:fixed;inset:0;background:rgba(15,23,42,.45);backdrop-filter:blur(2px);
-  z-index:250;opacity:0;pointer-events:none;transition:opacity .35s;
+  z-index:220;opacity:0;pointer-events:none;transition:opacity .35s;
 }
 .drawer-overlay.show{opacity:1;pointer-events:auto;}
+body.no-scroll{overflow:hidden;}
 
 /* ==========================================================================
    Responsive
@@ -644,9 +645,14 @@ section{position:relative;}
   }
   .sidebar.open{transform:translateX(0);}
   .main{margin-left:0;}
-  .topbar-brand{display:flex;}
+  .topbar{padding:14px 18px;gap:10px;}
+  .topbar-brand{display:flex;font-size:.95rem;}
+  .topbar-actions{gap:8px;}
+  .topbar-actions .icon-btn:not(.hamburger){display:none;}
   .hamburger{display:flex;}
+  .topbar-actions .btn-sm{padding:10px 16px;font-size:.82rem;}
   .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .stats-grid > .stat-card:last-child{grid-column:1 / -1;}
   .spec-grid{grid-template-columns:repeat(2,1fr);}
   .doc-grid{grid-template-columns:1fr;}
   .diff-grid{grid-template-columns:1fr;}
@@ -654,10 +660,13 @@ section{position:relative;}
   .blog-grid{grid-template-columns:1fr;}
   .form-row{grid-template-columns:1fr;}
   .footer-grid{grid-template-columns:1fr 1fr;}
-  .about{border-radius:36px 36px 0 0;}
-  .differentials,.cta{border-radius:36px;margin-left:12px;margin-right:12px;}
+  .about{border-radius:36px 36px 0 0;padding-left:20px;padding-right:20px;}
+  .differentials,.cta{border-radius:36px;margin-left:12px;margin-right:12px;padding-left:24px;padding-right:24px;}
   .hero{padding:12px 20px 60px;}
-  section{padding-left:20px !important;padding-right:20px !important;}
+  .stats,.specialties,.doctors,.convenios,.how,.testimonials,.blog,.contact,.site-footer{
+    padding-left:20px;padding-right:20px;
+  }
+  .faq{padding-left:20px;padding-right:20px;}
 }
 
 @media (max-width:480px){
